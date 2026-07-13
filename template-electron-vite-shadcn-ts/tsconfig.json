@@ -6,7 +6,8 @@
     "noImplicitAny": true,
     "strict": true,
     "moduleResolution": "bundler",
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": []
   },
   "references": [{ "path": "apps/desktop" }],
   "files": []

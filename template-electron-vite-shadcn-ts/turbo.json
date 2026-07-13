@@ -11,6 +11,10 @@
     },
     "lint": {},
     "check": {},
-    "fix": {}
+    "fix": {},
+    "make": {
+      "cache": false
+    },
+    "typecheck": {}
   }
 }

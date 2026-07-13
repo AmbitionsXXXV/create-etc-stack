@@ -5,5 +5,8 @@ export default defineConfig({
     rolldownOptions: {
       input: { preload: "src/preload/index.ts" }
     }
+  },
+  resolve: {
+    tsconfigPaths: true
   }
 })

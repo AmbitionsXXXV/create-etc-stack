@@ -1,8 +1,8 @@
-import { defineConfig } from "cz-git"
-import fg from "fast-glob"
+import { defineConfig } from "cz-git";
+import fg from "fast-glob";
 
 const getPackages = (packagePath) =>
-  fg.sync("*", { cwd: packagePath, deep: 2, onlyDirectories: true })
+  fg.sync("*", { cwd: packagePath, deep: 2, onlyDirectories: true });
 
 const scopes = [
   ...getPackages("packages"),
@@ -15,8 +15,8 @@ const scopes = [
   "dev",
   "deploy",
   "other",
-  "deps"
-]
+  "deps",
+];
 
 /** @type {import('cz-git').UserConfig} */
 export default defineConfig({
@@ -31,39 +31,38 @@ export default defineConfig({
       max: "upper %d chars",
       min: "%d chars at least",
       skip: ":skip",
-      upperLimitWarning: "over limit"
+      upperLimitWarning: "over limit",
     },
     questions: {
       body: {
-        description: "Provide a longer description of the change"
+        description: "Provide a longer description of the change",
       },
       breaking: {
-        description: "Describe the breaking changes"
+        description: "Describe the breaking changes",
       },
       breakingBody: {
         description:
-          "A BREAKING CHANGE commit requires a body. Please enter a longer description of the commit itself"
+          "A BREAKING CHANGE commit requires a body. Please enter a longer description of the commit itself",
       },
       isBreaking: {
-        description: "Are there any breaking changes?"
+        description: "Are there any breaking changes?",
       },
       isIssueAffected: {
-        description: "Does this change affect any open issues?"
+        description: "Does this change affect any open issues?",
       },
       issues: {
-        description: 'Add issue references (e.g. "fix #123", "re #123".)'
+        description: 'Add issue references (e.g. "fix #123", "re #123".)',
       },
       issuesBody: {
         description:
-          "If issues are closed, the commit requires a body. Please enter a longer description of the commit itself"
+          "If issues are closed, the commit requires a body. Please enter a longer description of the commit itself",
       },
       scope: {
-        description:
-          "What is the scope of this change (e.g. component or file name)"
+        description: "What is the scope of this change (e.g. component or file name)",
       },
       subject: {
-        description: "Write a short, imperative tense description of the change"
-      }
+        description: "Write a short, imperative tense description of the change",
+      },
     },
     settings: {},
     types: [
@@ -72,60 +71,60 @@ export default defineConfig({
       {
         emoji: "📝 ",
         name: "docs:     📝  Documentation only changes",
-        value: "docs"
+        value: "docs",
       },
       {
         emoji: "💄 ",
         name: "style:    💄  Changes that do not affect the meaning of the code",
-        value: "style"
+        value: "style",
       },
       {
         emoji: "📦️ ",
         name: "refactor: 📦️   A code change that neither fixes a bug nor adds a feature",
-        value: "refactor"
+        value: "refactor",
       },
       {
         emoji: "🚀 ",
         name: "perf:     🚀  A code change that improves performance",
-        value: "perf"
+        value: "perf",
       },
       {
         emoji: "🚨 ",
         name: "test:     🚨  Adding missing tests or correcting existing tests",
-        value: "test"
+        value: "test",
       },
       {
         emoji: "🛠 ",
         name: "build:    🛠   Changes that affect the build system or external dependencies",
-        value: "build"
+        value: "build",
       },
       {
         emoji: "🎡 ",
         name: "ci:       🎡  Changes to our CI configuration files and scripts",
-        value: "ci"
+        value: "ci",
       },
       {
         emoji: "🔨 ",
         name: "chore:    🔨  Other changes that don't modify src or test files",
-        value: "chore"
+        value: "chore",
       },
       {
         emoji: ":rewind:",
         name: "revert:   ⏪️  Reverts a previous commit",
-        value: "revert"
+        value: "revert",
       },
       {
         emoji: "🌐 ",
         name: "i18n:     🌐  国际化",
-        value: "i18n"
+        value: "i18n",
       },
       {
         emoji: "🌱 ",
         name: "init:     🌱  项目初始化",
-        value: "init"
-      }
+        value: "init",
+      },
     ],
-    useEmoji: true
+    useEmoji: true,
   },
   rules: {
     "body-max-line-length": [2, "always", 1000],
@@ -147,8 +146,8 @@ export default defineConfig({
         "style",
         "test",
         "i18n",
-        "init"
-      ]
-    ]
-  }
-})
+        "init",
+      ],
+    ],
+  },
+});

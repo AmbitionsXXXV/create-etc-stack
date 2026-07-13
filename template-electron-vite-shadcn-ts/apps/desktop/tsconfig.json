@@ -1,25 +1,31 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "commonjs",
     "allowJs": true,
-    "skipLibCheck": true,
     "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "noImplicitAny": true,
-    "sourceMap": true,
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@renderer/*": ["./src/renderer/*"],
       "@main/*": ["./src/main/*"],
       "@preload/*": ["./src/preload/*"],
-      "@repo/ui/*": ["../../packages/ui/src/*"]
+      "@renderer/*": ["./src/renderer/*"],
+      "@repo/ui/components/*": ["../../packages/ui/src/components/*"],
+      "@repo/ui/globals.css": [
+        "../../packages/ui/src/styles/globals.css"
+      ],
+      "@repo/ui/hooks/*": ["../../packages/ui/src/hooks/*"],
+      "@repo/ui/lib/*": ["../../packages/ui/src/lib/*"]
     },
     "outDir": "dist",
-    "moduleResolution": "node",
+    "rootDir": "../..",
     "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
     "strictNullChecks": true,
-    "jsx": "react-jsx"
+    "target": "ESNext",
+    "types": ["node", "vite-plus/client"]
   },
   "include": ["src/**/*", "forge.env.d.ts"]
 }
